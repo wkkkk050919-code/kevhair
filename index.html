@@ -5,90 +5,147 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kevin Hair - 测测你是王凯身上哪个部位的毛</title>
     <style>
-        /* 动态莫兰迪色系渐变背景 */
+        :root {
+            --bg: #0d0d0d;
+            --card: #1a1a1a;
+            --card2: #222;
+            --border: #333;
+            --orange: #f59a00;
+            --text: #fff;
+            --text2: #aaa;
+        }
+
+        * { box-sizing: border-box; }
+
         body {
             margin: 0;
             padding: 0;
-            font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
-            /* 使用莫兰迪色系：暖灰、灰蓝、鼠尾草绿、灰粉 */
-            background: linear-gradient(-45deg, #d6d2c4, #b0bac3, #b3c0a4, #d4c4b7);
-            background-size: 400% 400%;
-            animation: gradientBG 15s ease infinite;
+            font-family: Arial, Helvetica, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: var(--bg);
             height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            color: #4a4a4a;
+            color: var(--text);
             overflow: hidden;
         }
 
-        /* 背景动画帧 */
-        @keyframes gradientBG {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        /* 极致的毛玻璃UI美学 */
-        .glass-container {
+        .container {
             width: 90%;
             max-width: 550px;
             height: 85vh;
-            background: rgba(255, 255, 255, 0.3);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.6);
-            border-radius: 24px;
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
-            padding: 35px 30px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 30px 28px;
             display: flex;
             flex-direction: column;
-            position: relative;
-            box-sizing: border-box;
         }
 
         h1 {
-            font-size: 22px;
+            font-size: 20px;
             text-align: center;
-            margin-top: 0;
-            margin-bottom: 20px;
-            color: #5c6366;
-            font-weight: 600;
+            margin: 0 0 18px;
+            color: var(--text2);
+            font-weight: 700;
+            text-transform: uppercase;
             letter-spacing: 1px;
         }
 
-        /* Pornhub-style logo */
+        /* ===== Logo ===== */
         .ph-logo {
             display: flex;
             justify-content: center;
-            align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
         .ph-logo-inner {
             display: inline-flex;
             align-items: center;
             background: #000;
-            border-radius: 12px;
-            padding: 6px 8px 6px 16px;
-            font-family: Arial, Helvetica, sans-serif;
+            border-radius: 8px;
+            padding: 5px 6px 5px 14px;
             font-weight: 900;
             letter-spacing: -0.5px;
         }
         .ph-logo-white {
             color: #fff;
-            font-size: 28px;
+            font-size: 30px;
             text-transform: uppercase;
         }
         .ph-logo-accent {
-            background: #f59a00;
+            background: var(--orange);
             color: #000;
-            font-size: 28px;
+            font-size: 30px;
             text-transform: uppercase;
-            padding: 4px 14px;
-            border-radius: 8px;
+            padding: 4px 12px;
+            border-radius: 6px;
             margin-left: 2px;
         }
 
+        /* ===== Password Gate ===== */
+        #password-gate {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+        #password-gate .gate-label {
+            font-size: 14px;
+            color: var(--text2);
+            margin-bottom: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .gate-input-row {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+        #password-input {
+            padding: 12px 16px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            background: var(--card2);
+            font-size: 15px;
+            outline: none;
+            color: var(--text);
+            text-align: center;
+            letter-spacing: 3px;
+            width: 170px;
+            font-family: Arial, sans-serif;
+        }
+        #password-input:focus {
+            border-color: var(--orange);
+        }
+        #password-input::placeholder {
+            color: #666;
+        }
+        .gate-btn {
+            padding: 12px 22px;
+            border-radius: 4px;
+            border: none;
+            background: var(--orange);
+            color: #000;
+            font-size: 15px;
+            font-weight: 900;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: background 0.2s;
+        }
+        .gate-btn:hover {
+            background: #e08900;
+        }
+        #gate-error {
+            color: #ff3b30;
+            font-size: 13px;
+            margin-top: 10px;
+            min-height: 20px;
+        }
+
+        /* ===== Quiz ===== */
         #quiz-box {
             display: flex;
             flex-direction: column;
@@ -97,12 +154,12 @@
         }
 
         #progress {
-            font-size: 14px;
-            color: #7a8286;
+            font-size: 13px;
+            color: var(--orange);
             text-align: center;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
+            font-weight: 700;
             letter-spacing: 2px;
-            font-weight: 500;
         }
 
         .question-box {
@@ -110,51 +167,47 @@
             display: flex;
             flex-direction: column;
             overflow-y: auto;
-            /* 隐藏滚动条但保留滚动功能 */
-            scrollbar-width: none; 
+            scrollbar-width: none;
             -ms-overflow-style: none;
         }
-        .question-box::-webkit-scrollbar {
-            display: none;
-        }
+        .question-box::-webkit-scrollbar { display: none; }
 
         #question-text {
-            font-size: 18px;
+            font-size: 17px;
             line-height: 1.6;
-            margin-bottom: 25px;
-            font-weight: 500;
-            text-align: justify;
-            color: #3b4245;
+            margin-bottom: 22px;
+            font-weight: 600;
+            color: var(--text);
         }
 
         #options-container {
             display: flex;
             flex-direction: column;
-            gap: 12px;
-            padding-bottom: 20px;
+            gap: 10px;
+            padding-bottom: 16px;
         }
 
         .option-btn {
-            background: rgba(255, 255, 255, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            padding: 16px 20px;
-            border-radius: 14px;
-            font-size: 15px;
-            color: #5c6366;
+            background: var(--card2);
+            border: 1px solid var(--border);
+            padding: 15px 18px;
+            border-radius: 4px;
+            font-size: 14px;
+            color: var(--text2);
             cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transition: all 0.2s;
             text-align: left;
             line-height: 1.5;
+            font-family: inherit;
         }
-
         .option-btn:hover {
-            background: rgba(255, 255, 255, 0.9);
-            transform: translateY(-3px);
-            box-shadow: 0 6px 15px rgba(0,0,0,0.06);
-            border-color: #ffffff;
-            color: #3b4245;
+            background: var(--orange);
+            color: #000;
+            border-color: var(--orange);
+            font-weight: 700;
         }
 
+        /* ===== Result ===== */
         #result-box {
             display: none;
             text-align: center;
@@ -165,117 +218,59 @@
         #result-box::-webkit-scrollbar { display: none; }
 
         .result-type {
-            font-size: 36px;
-            font-weight: bold;
-            color: #3b4245;
-            margin: 15px 0;
-            text-shadow: 0 2px 10px rgba(255,255,255,0.5);
+            font-size: 40px;
+            font-weight: 900;
+            color: var(--orange);
+            margin: 16px 0;
+            text-transform: uppercase;
         }
 
         .result-code {
-            font-size: 16px;
-            color: #7a8286;
-            margin-bottom: 25px;
-            letter-spacing: 4px;
-            background: rgba(255,255,255,0.4);
+            font-size: 14px;
+            color: var(--text2);
+            margin-bottom: 22px;
+            letter-spacing: 3px;
+            background: var(--card2);
             display: inline-block;
-            padding: 5px 15px;
-            border-radius: 20px;
+            padding: 6px 16px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            font-weight: 600;
         }
 
         .result-desc {
-            font-size: 16px;
+            font-size: 15px;
             line-height: 1.8;
-            color: #4a5054;
+            color: var(--text2);
             text-align: left;
-            background: rgba(255,255,255,0.5);
-            padding: 25px;
-            border-radius: 16px;
-            border: 1px solid rgba(255,255,255,0.6);
-            margin-bottom: 30px;
+            background: var(--card2);
+            padding: 22px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            margin-bottom: 28px;
         }
 
         .restart-btn {
-            background: rgba(142, 154, 157, 0.8);
-            color: white;
-            border: 1px solid rgba(255,255,255,0.3);
-            padding: 14px 35px;
-            border-radius: 30px;
-            font-size: 16px;
+            background: var(--orange);
+            color: #000;
+            border: none;
+            padding: 14px 36px;
+            border-radius: 4px;
+            font-size: 15px;
+            font-weight: 900;
             cursor: pointer;
-            transition: 0.3s;
-            backdrop-filter: blur(5px);
+            text-transform: uppercase;
+            transition: background 0.2s;
             margin-bottom: 20px;
         }
-
         .restart-btn:hover {
-            background: rgba(117, 129, 132, 0.9);
-            transform: translateY(-2px);
-        }
-
-        /* 口令入口 */
-        #password-gate {
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 100%;
-        }
-        #password-gate .gate-label {
-            font-size: 15px;
-            color: #5c6366;
-            margin-bottom: 16px;
-            font-weight: 500;
-        }
-        .gate-input-row {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-        }
-        #password-input {
-            padding: 12px 18px;
-            border-radius: 12px;
-            border: 1px solid rgba(255,255,255,0.8);
-            background: rgba(255,255,255,0.5);
-            font-size: 16px;
-            outline: none;
-            color: #3b4245;
-            text-align: center;
-            letter-spacing: 3px;
-            width: 180px;
-            backdrop-filter: blur(10px);
-        }
-        #password-input:focus {
-            border-color: rgba(0,0,0,0.15);
-            background: rgba(255,255,255,0.8);
-        }
-        .gate-btn {
-            padding: 12px 24px;
-            border-radius: 12px;
-            border: none;
-            background: #000;
-            color: #fff;
-            font-size: 15px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-        .gate-btn:hover {
-            background: #333;
-            transform: translateY(-2px);
-        }
-        #gate-error {
-            color: #e74c3c;
-            font-size: 13px;
-            margin-top: 10px;
-            min-height: 20px;
+            background: #e08900;
         }
     </style>
 </head>
 <body>
 
-<div class="glass-container">
+<div class="container">
 
     <div id="password-gate">
         <div class="ph-logo">
